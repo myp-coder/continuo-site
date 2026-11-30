@@ -298,6 +298,53 @@ p { margin: 0; }
 @media (max-width: 380px) {
   .topbar .wordmark { display: none; }
 }
+/* Stat controls: hidden on desktop, where all three numbers sit side by side */
+.stat-nav { display: none; }
+
+/* Phones and small tablets: text sized to the iOS and Material type scales,
+   stats as a swipeable row of cards with arrows and dots, 44px tap targets */
+@media (max-width: 860px) {
+  .stats.is-carousel { display: flex; gap: 12px; margin: 40px calc(var(--pad) * -1) 0; padding: 4px var(--pad) 6px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .stats.is-carousel::-webkit-scrollbar { display: none; }
+  .stats.is-carousel .stat { flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always; padding: 22px 22px 26px;
+    border: 1px solid var(--line-2); border-radius: 18px; background: rgba(238, 240, 247, 0.035); }
+  .stats.is-carousel .stat::before { display: none; }
+  .stats.is-carousel .stat::after { left: 22px; right: 22px; width: auto; top: -1px; }
+  .stats.is-carousel .stat { opacity: 0.45; transition: opacity 0.3s ease, transform 0.6s var(--ease-out); }
+  .stats.is-carousel .stat.on { opacity: 1; }
+  .stats.is-carousel .stat dt { font-size: 52px; }
+  .stats.is-carousel .stat dd { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+  .stat-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+  .stat-dots { display: flex; align-items: center; }
+  .stat-dot { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+  .stat-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--line-2); transition: width 0.25s var(--ease-out), background-color 0.25s ease; }
+  .stat-dot[aria-current="true"]::before { width: 24px; background: var(--glow); }
+  .stat-arrows { display: flex; gap: 10px; }
+  .stat-arrow { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 999px; border: 1.5px solid var(--line-2); background: transparent; color: #FFFFFF; cursor: pointer; transition: border-color 0.2s ease, opacity 0.2s ease; }
+  .stat-arrow svg { width: 18px; height: 18px; }
+  .stat-arrow:disabled { opacity: 0.35; cursor: default; }
+  .stat-count { font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3.2em; }
+}
+@media (max-width: 760px) {
+  .band { padding: 64px 0; }
+  h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.025em; max-width: 12.5ch; }
+  .hero .actions .btn { width: 100%; justify-content: center; }
+  h2 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
+  .lead { font-size: 17px; margin-top: 14px; }
+  .note { font-size: 14px; }
+  .founder-line { font-size: 18px; }
+  .q-title { font-size: 24px; }
+  .money-cta { margin-top: 32px; gap: 14px; }
+  .money-cta .btn { width: 100%; justify-content: center; }
+  .topbar .btn--small { min-height: 44px; }
+  .textlink { display: inline-block; padding: 12px 0 7px; background-position: left bottom 5px; }
+  .q-back { min-height: 44px; }
+  .brand { min-height: 44px; }
+  .footer-meta a { display: inline-block; padding: 13px 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; transition-delay: 0s !important; }
@@ -376,8 +423,9 @@ p { margin: 0; }
     <h2 id="problem-title" data-reveal>Most creators live deal to deal.</h2>
     <p class="lead" data-reveal style="--i: 1">When the deals slow down, so does the income. You built the audience, but brands decide what it's worth and when you get paid.</p>
     <!-- Sources.
-      46%, 50%+: CreatorIQ and influencers.club, State of Creators, 5,095 creators, reported by Tubefilter, 16 Aug 2026, https://www.tubefilter.com/2026/08/16/creators-rely-on-brand-deals-but-worry-about-the-tension-between-sponsors-and-viewers-and-just-15-say-they-fully-trust-sponsored-content-from-other-creators/
-      62%: CreatorIQ, State of Creator Compensation, 21 Jan 2026, "The top 10% of creators earned 62% of total payments in 2025, up from 53% in 2023", https://creatoriq.com/press/releases/state-of-creator-compensation-
+      46%: CreatorIQ and influencers.club, State of Creators 2026, 5,095 creators, reported by Tubefilter, 16 Aug 2026, https://www.tubefilter.com/2026/08/16/creators-rely-on-brand-deals-but-worry-about-the-tension-between-sponsors-and-viewers-and-just-15-say-they-fully-trust-sponsored-content-from-other-creators/
+      $3K: CreatorIQ, State of Creator Compensation, 21 Jan 2026, "Median earnings: $3K per campaign", "Median earnings remain stagnant", https://creatoriq.com/press/releases/state-of-creator-compensation-
+      $10K: CreatorIQ and influencers.club, State of Creators 2026, "67% of creators earned less than $10k annually", https://www.creatoriq.com/whitepaper/state-of-creators
     -->
     <dl class="stats" data-stagger>
       <div class="stat">
@@ -385,12 +433,12 @@ p { margin: 0; }
         <dd>of creators rely on brand deals for most of their income.</dd>
       </div>
       <div class="stat">
-        <dt data-count="50" data-suffix="%+">50%+</dt>
-        <dd>saw their brand deal earnings stay flat or barely grow from 2025 to 2026.</dd>
+        <dt data-count="3" data-prefix="$" data-suffix="K">$3K</dt>
+        <dd>is what the typical creator earns per brand campaign, and that number isn't growing.</dd>
       </div>
       <div class="stat">
-        <dt data-count="62" data-suffix="%">62%</dt>
-        <dd>of all creator payments in 2025 went to the top 10% of creators.</dd>
+        <dt data-count="10" data-prefix="$" data-suffix="K">$10K</dt>
+        <dd>or less a year is what 2 in 3 creators earn from their content.</dd>
       </div>
     </dl>
   </div>
@@ -609,8 +657,85 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
     if (motionOK) el.textContent = fmt(el, 0);
   });
 
+  /* Stats on phones: swipe, arrows or dots, one number at a time, no autoplay */
+  const phone = window.matchMedia("(max-width: 860px)");
+  const arrowSvg = (d) => '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="' + d + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.querySelectorAll("dl.stats").forEach((track, t) => {
+    const slides = Array.from(track.querySelectorAll(".stat"));
+    if (slides.length < 2) return;
+    const nav = document.createElement("div");
+    nav.className = "stat-nav";
+    const label = track.closest("section").querySelector("h2");
+    track.setAttribute("aria-label", (label ? label.textContent + " " : "") + "Numbers");
+    nav.innerHTML = '<div class="stat-dots">' + slides.map((_, i) =>
+        '<button type="button" class="stat-dot" aria-label="Show number ' + (i + 1) + ' of ' + slides.length + '"></button>').join("") + '</div>' +
+      '<div class="stat-arrows">' +
+        '<button type="button" class="stat-arrow" data-dir="-1" aria-label="Previous number">' + arrowSvg("M12.5 5 7.5 10l5 5") + '</button>' +
+        '<button type="button" class="stat-arrow" data-dir="1" aria-label="Next number">' + arrowSvg("M7.5 5l5 5-5 5") + '</button>' +
+      '</div>';
+    track.after(nav);
+    const dots = Array.from(nav.querySelectorAll(".stat-dot"));
+    const [prev, next] = Array.from(nav.querySelectorAll(".stat-arrow"));
+    let current = 0;
+    const go = (i) => {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      const left = track.scrollLeft + slides[i].getBoundingClientRect().left - track.getBoundingClientRect().left - pad;
+      track.scrollTo({ left: left, behavior: motionOK ? "smooth" : "auto" });
+    };
+    const mark = (i) => {
+      current = i;
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+      slides.forEach((sl, k) => sl.classList.toggle("on", k === i));
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    };
+    dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+    prev.addEventListener("click", () => go(current - 1));
+    next.addEventListener("click", () => go(current + 1));
+    let raf = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const w = slides[0].getBoundingClientRect().width + 12;
+        mark(Math.round(track.scrollLeft / w));
+      });
+    }, { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+    });
+    // A card counts up once most of it is on screen, so each swipe shows the number arriving.
+    let seen = null;
+    const setMode = () => {
+      const on = phone.matches;
+      track.classList.toggle("is-carousel", on);
+      track.tabIndex = on ? 0 : -1;
+      if (on) {
+        mark(0);
+        if (!seen && "IntersectionObserver" in window) {
+          seen = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("in");
+              entry.target.querySelectorAll("[data-count]").forEach(countUp);
+            });
+          }, { threshold: 0.6 });
+          slides.forEach((s) => seen.observe(s));
+        }
+      } else {
+        track.removeAttribute("tabindex");
+        slides.forEach((s) => { if (s.classList.contains("in")) s.querySelectorAll("[data-count]").forEach(countUp); });
+      }
+    };
+    setMode();
+    phone.addEventListener("change", setMode);
+  });
+
   const revealEls = document.querySelectorAll("[data-reveal]");
+  const inCarousel = (el) => !!el.closest(".stats.is-carousel");
   const onReveal = (el) => {
+    if (inCarousel(el)) return;
     if (el.matches("[data-count]")) countUp(el);
     el.querySelectorAll("[data-count]").forEach(countUp);
   };
