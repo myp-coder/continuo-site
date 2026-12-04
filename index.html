@@ -8,6 +8,8 @@
 <meta property="og:title" content="Your followers already told you what they want.">
 <meta property="og:description" content="We turn it into a product they'll pay for, and sell it for you. Nothing upfront.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AE">
 <meta property="og:url" content="https://www.continuopartners.com/">
 <meta property="og:image" content="https://www.continuopartners.com/og.png?v=6">
 <meta property="og:image:width" content="1200">
@@ -18,8 +20,30 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="poppins-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="en" href="https://www.continuopartners.com/">
+<link rel="alternate" hreflang="ar" href="https://www.continuopartners.com/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://www.continuopartners.com/">
 <script>
   document.documentElement.classList.add("js");
+  /* Language: ?lang=ar or ?lang=en, then the visitor's last choice, then an Arabic phone or browser. */
+  (function () {
+    var d = document.documentElement, lang = "en";
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      var saved = localStorage.getItem("continuo-lang");
+      if (q === "ar" || q === "en") { lang = q; localStorage.setItem("continuo-lang", q); }
+      else if (saved === "ar" || saved === "en") { lang = saved; }
+      else if (/^ar\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "")) { lang = "ar"; }
+    } catch (e) {}
+    window.__lang = lang;
+    if (lang === "ar") {
+      d.lang = "ar"; d.dir = "rtl"; d.classList.add("lang-wait");
+      setTimeout(function () { d.classList.remove("lang-wait"); }, 1500);
+      ["alexandria-ar-600.woff2", "plex-arabic-400.woff2"].forEach(function (f) {
+        var l = document.createElement("link"); l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = f; document.head.appendChild(l);
+      });
+    }
+  })();
   setTimeout(function () { if (!window.__continuoReady) document.documentElement.classList.add("reveal-all"); }, 2500);
 </script>
 <style>
@@ -580,6 +604,104 @@ p { margin: 0; }
   .who-card .mini dt { font-size: 24px; }
 }
 
+/* v7, 4 Dec 2026: founder card, Mustafa in his own words */
+.who-card--lead { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "photo quote" "photo name"; gap: 28px clamp(28px, 3.4vw, 48px); align-items: start; padding: clamp(24px, 3.4vw, 44px); }
+.who-card--lead .who-photo { width: clamp(150px, 17vw, 232px); border-radius: 20px; }
+.who-quote { grid-area: quote; margin: 0; }
+.who-q1 { font-family: var(--font-head); font-weight: 300; font-size: clamp(24px, 2.35vw, 32px); line-height: 1.3; color: #FFFFFF; max-width: 22em; text-wrap: balance; }
+.who-q2 { margin-top: 16px; font-size: 17px; line-height: 1.6; color: var(--text); max-width: 38em; text-wrap: pretty; }
+.who-card--lead .who-name { align-self: start; padding-top: 20px; border-top: 1px solid var(--line); max-width: 40em; }
+.who-card--lead .who-name strong { font-size: 18px; }
+.who-card--lead .who-name span { margin-top: 4px; font-size: 15px; line-height: 1.55; }
+@media (max-width: 760px) {
+  .who-card--lead { grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "quote quote" "photo name"; gap: 20px 16px; align-items: start; }
+  .who-card--lead .who-photo { width: 64px; border-radius: 14px; }
+  .who-q1 { font-size: 22px; line-height: 1.34; }
+  .who-q2 { margin-top: 12px; font-size: 16px; }
+  .who-card--lead .who-name { padding-top: 0; border-top: 0; align-self: center; }
+  .who-card--lead .who-name span { font-size: 14px; }
+}
+
+/* ===== Arabic, 5 Dec 2026: Alexandria for headings, IBM Plex Sans Arabic for text. Latin words keep Poppins and Inter. ===== */
+@font-face { font-family: "Alexandria"; src: url("alexandria-ar-300.woff2") format("woff2"); font-weight: 300; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Alexandria"; src: url("alexandria-ar-500.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Alexandria"; src: url("alexandria-ar-600.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("plex-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 108%; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("plex-arabic-500.woff2") format("woff2"); font-weight: 500; font-display: swap; size-adjust: 108%; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("plex-arabic-600.woff2") format("woff2"); font-weight: 600 700; font-display: swap; size-adjust: 108%; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+html.lang-wait body { visibility: hidden; }
+html[lang="ar"] { --font-head: "Alexandria", "Poppins", "Segoe UI", system-ui, sans-serif; --font-body: "IBM Plex Sans Arabic", "Inter", "Segoe UI", system-ui, sans-serif; }
+html[lang="ar"] body *:not(.wordmark) { letter-spacing: 0; }
+html[lang="ar"] body { line-height: 1.8; }
+html[lang="ar"] h1 { line-height: 1.3; max-width: 13ch; }
+html[lang="ar"] h2 { line-height: 1.4; }
+html[lang="ar"] .lead, html[lang="ar"] .step p, html[lang="ar"] .qa-a p, html[lang="ar"] .pact p, html[lang="ar"] .who-q2, html[lang="ar"] .q-intro p, html[lang="ar"] .result p { line-height: 1.85; }
+html[lang="ar"] .step h3, html[lang="ar"] .q-title, html[lang="ar"] .qa button, html[lang="ar"] .pact h3, html[lang="ar"] .who-name strong { line-height: 1.5; }
+html[lang="ar"] .who-q1 { line-height: 1.6; }
+html[lang="ar"] .nodes li, html[lang="ar"] .you-marks li { line-height: 1.5; }
+html[lang="ar"] .split .h-word, html[lang="ar"] .split2 .h-word { padding: 0.22em 0.04em 0.34em; margin: -0.22em -0.04em -0.34em; }
+
+/* The switch */
+.lang { display: inline-grid; place-items: center; min-width: 44px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--text); font: 600 13px/1 "Inter", system-ui, sans-serif; letter-spacing: 0.06em; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease; }
+.lang:hover { border-color: var(--glow); color: #FFFFFF; background: rgba(182, 168, 255, 0.08); }
+html[lang="ar"] .lang { letter-spacing: 0.06em; }
+
+/* Right to left */
+[dir="rtl"] .brand { direction: ltr; }
+[dir="rtl"] .skip { left: auto; right: 12px; }
+[dir="rtl"] .progress span { transform-origin: right center; }
+[dir="rtl"] .btn svg, [dir="rtl"] .qa-icon svg { transform: scaleX(-1); }
+[dir="rtl"] .btn:hover svg { transform: scaleX(-1) translateX(4px); }
+[dir="rtl"] .btn::after { transform: translateX(120%); }
+[dir="rtl"] .btn:hover::after { transform: translateX(-120%); }
+[dir="rtl"] .textlink { background-position: right bottom; }
+[dir="rtl"] .hero-glow { background: radial-gradient(46% 60% at 26% 32%, rgba(74, 43, 214, 0.42), transparent 72%), radial-gradient(40% 40% at 90% 0%, rgba(74, 43, 214, 0.14), transparent 70%); }
+[dir="rtl"] .hero-mark { right: auto; left: max(-110px, -6vw); }
+[dir="rtl"] .you-marks li::before, [dir="rtl"] .nodes li::before { left: auto; right: 0; }
+[dir="rtl"] .nodes::before { transform-origin: right center; }
+[dir="rtl"] .nodes::after { left: auto; right: 0; animation-name: travelXr; }
+@keyframes travelXr { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 0.9; } 86% { opacity: 0.9; } 100% { transform: translateX(calc(var(--track, 900px) * -1)); opacity: 0; } }
+[dir="rtl"] .steps { padding: 6px 56px 6px 0; }
+[dir="rtl"] .steps::before, [dir="rtl"] .steps::after { left: auto; right: 10px; }
+[dir="rtl"] .step::before { left: auto; right: -56px; }
+[dir="rtl"] .mini div { border-left: 0; padding-left: 0; border-right: 2px solid var(--violet); padding-right: 16px; }
+[dir="rtl"] .qa button { text-align: right; }
+[dir="rtl"] .qa.open .qa-icon { transform: rotate(-90deg); }
+[dir="rtl"] .qa-a p { padding: 0 0 26px 60px; }
+[dir="rtl"] .quiz, [dir="rtl"] .opt { text-align: right; }
+[dir="rtl"] .screen { animation-name: qInR; }
+[dir="rtl"] .screen.out { animation-name: qOutR; }
+[dir="rtl"] .screen.out-back { animation-name: qOutBackR; }
+@keyframes qInR { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+@keyframes qOutR { to { opacity: 0; transform: translateX(32px); } }
+@keyframes qOutBackR { to { opacity: 0; transform: translateX(-32px); } }
+[dir="rtl"] .trap { left: auto; right: -9999px; }
+[dir="rtl"] #q-email, [dir="rtl"] #q-handle { direction: ltr; text-align: right; }
+[dir="rtl"] .apply .byline .textlink { margin-left: 0; margin-right: 6px; }
+[dir="rtl"] .footer-meta { text-align: left; }
+[dir="rtl"] .mini dt { direction: ltr; text-align: right; }
+.topbar .btn--small { white-space: nowrap; }
+@media (max-width: 440px) {
+  .topbar .wordmark { display: none; }
+}
+@media (max-width: 860px) {
+  [dir="rtl"] .footer-meta { text-align: right; }
+}
+@media (max-width: 760px) {
+  .nav { gap: 10px; }
+  [dir="rtl"] .hero-mark { right: auto; left: -150px; }
+  [dir="rtl"] .you-marks li { padding: 6px 32px 6px 14px; }
+  [dir="rtl"] .you-marks li::before { left: auto; right: 12px; }
+  [dir="rtl"] .nodes { padding-left: 0; padding-right: 30px; }
+  [dir="rtl"] .nodes::before { left: auto; right: 5px; transform-origin: center top; }
+  [dir="rtl"] .nodes::after { left: auto; right: 5px; animation-name: travelY; }
+  [dir="rtl"] .nodes li::before { left: auto; right: -30px; }
+  [dir="rtl"] .mini div { padding-right: 10px; }
+  [dir="rtl"] .steps { padding: 6px 46px 6px 0; }
+  [dir="rtl"] .step::before { right: -46px; }
+  [dir="rtl"] .qa-a p { padding-left: 0; }
+}
+
 /* v5, 4 Dec 2026 */
 .asks-band { background: linear-gradient(180deg, #0D0824 0%, var(--void) 100%); }
 .asks { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -615,7 +737,7 @@ p { margin: 0; }
 </style>
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -626,15 +748,16 @@ p { margin: 0; }
 
 <header class="topbar" id="topbar">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Continuo, back to top">
+    <a class="brand" href="#top" aria-label="Continuo, back to top" data-t-attr="aria-label:brand.aria">
       <svg viewBox="-103.5 -103.5 180.1 207" aria-hidden="true" focusable="false"><use class="mk" href="#mark"/></svg>
       <span class="wordmark">continuo</span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#deal">The deal</a>
-      <a href="#questions">Questions</a>
-      <a class="btn btn--small btn--mag" href="#apply">Get your free plan</a>
+    <nav class="nav" aria-label="Main" data-t-attr="aria-label:nav.aria">
+      <a href="#how" data-t="nav.how">How it works</a>
+      <a href="#deal" data-t="nav.deal">The deal</a>
+      <a href="#questions" data-t="nav.q">Questions</a>
+      <button type="button" class="lang" id="lang-toggle" lang="en" data-t="nav.lang" aria-label="Read this page in Arabic" data-t-attr="aria-label:nav.lang.aria">AR</button>
+      <a class="btn btn--small btn--mag" href="#apply" data-t="nav.cta">Get your free plan</a>
     </nav>
   </div>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -650,35 +773,35 @@ p { margin: 0; }
   </svg>
   <div class="wrap">
     <div class="hero-copy">
-      <h1 id="hero-title">Your followers already told you what they want.</h1>
-      <p class="lead rise" style="--d: 0.65s">We turn it into a product they'll pay for, build it and sell it for you while you keep posting. Followers can buy from week 3. Nothing upfront.</p>
+      <h1 id="hero-title" data-t="hero.h1">Your followers already told you what they want.</h1>
+      <p class="lead rise" style="--d: 0.65s" data-t="hero.lead">We turn it into a product they'll pay for, build it and sell it for you while you keep posting. Followers can buy from week 3. Nothing upfront.</p>
       <div class="actions rise" style="--d: 0.8s">
-        <a class="btn btn--mag" href="#apply">Get your free plan
+        <a class="btn btn--mag" href="#apply"><span data-t="hero.cta">Get your free plan</span>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="textlink" href="#how">How it works</a>
+        <a class="textlink" href="#how" data-t="hero.how">How it works</a>
       </div>
-      <p class="note rise" style="--d: 0.95s">Your free plan shows what to sell, at what price and when, before you sign anything.</p>
+      <p class="note rise" style="--d: 0.95s" data-t="hero.note">Your free plan shows what to sell, at what price and when, before you sign anything.</p>
     </div>
 
-    <figure class="score rise" style="--d: 1.05s" aria-label="You keep posting and go live at launch. Continuo does everything else.">
+    <figure class="score rise" style="--d: 1.05s" aria-label="You keep posting and go live at launch. Continuo does everything else." data-t-attr="aria-label:hero.fig">
       <div class="lane lane--you">
-        <p class="lane-name">You</p>
+        <p class="lane-name" data-t="lane.you">You</p>
         <ul class="you-marks">
-          <li>Keep posting</li>
-          <li>Go live at launch</li>
+          <li data-t="lane.y1">Keep posting</li>
+          <li data-t="lane.y2">Go live at launch</li>
         </ul>
       </div>
       <div class="lane lane--us">
         <p class="lane-name">Continuo</p>
         <ol class="nodes" id="nodes">
-          <li>Demand research</li>
-          <li>Offer and pricing</li>
-          <li>Presale</li>
-          <li>Product build</li>
-          <li>Sales page and checkout</li>
-          <li>Launch</li>
-          <li>Sales calls and DMs</li>
+          <li data-t="n1">Demand research</li>
+          <li data-t="n2">Offer and pricing</li>
+          <li data-t="n3">Presale</li>
+          <li data-t="n4">Product build</li>
+          <li data-t="n5">Sales page and checkout</li>
+          <li data-t="n6">Launch</li>
+          <li data-t="n7">Sales calls and DMs</li>
         </ol>
       </div>
     </figure>
@@ -688,31 +811,31 @@ p { margin: 0; }
 <section class="band days" id="how" aria-labelledby="days-title">
   <div class="wrap days-grid">
     <div class="days-side">
-      <h2 id="days-title" class="h2s">Followers can buy from week 3.</h2>
-      <p class="lead" data-reveal style="--i: 1">We open a presale before anything is built. Your followers vote with their money, and we build what they buy.</p>
-      <p class="days-note" data-reveal style="--i: 2">The latest launch date is in the contract: day 120. If we miss it because of us, you can walk away. No term, no tail.</p>
+      <h2 id="days-title" class="h2s" data-t="how.h2">Followers can buy from week 3.</h2>
+      <p class="lead" data-reveal style="--i: 1" data-t="how.lead">We open a presale before anything is built. Your followers vote with their money, and we build what they buy.</p>
+      <p class="days-note" data-reveal style="--i: 2" data-t="how.note">The latest launch date is in the contract: day 120. If we miss it because of us, you can walk away. No term, no tail.</p>
     </div>
     <div class="days-track">
     <ol class="steps" id="steps">
       <li class="step" data-day="1">
-        <p class="step-day">Week 1 to 2</p>
-        <h3>We find the product</h3>
-        <p>We research what your audience asks for, saves, shares and already buys, then set the offer and the price. You approve it.</p>
+        <p class="step-day" data-t="s1.day">Week 1 to 2</p>
+        <h3 data-t="s1.h">We find the product</h3>
+        <p data-t="s1.p">We research what your audience asks for, saves, shares and already buys, then set the offer and the price. You approve it.</p>
       </li>
       <li class="step" data-day="3">
-        <p class="step-day">From week 3</p>
-        <h3>Followers can buy</h3>
-        <p>A presale opens on your stories. We handle the checkout and the DMs.</p>
+        <p class="step-day" data-t="s2.day">From week 3</p>
+        <h3 data-t="s2.h">Followers can buy</h3>
+        <p data-t="s2.p">A presale opens on your stories. We handle the checkout and the DMs.</p>
       </li>
       <li class="step" data-day="4">
-        <p class="step-day">Week 4 to 12</p>
-        <h3>We build it</h3>
-        <p>You record what only you can. We build the rest, and you approve each step.</p>
+        <p class="step-day" data-t="s3.day">Week 4 to 12</p>
+        <h3 data-t="s3.h">We build it</h3>
+        <p data-t="s3.p">You record what only you can. We build the rest, and you approve each step.</p>
       </li>
       <li class="step" data-day="13">
-        <p class="step-day">Week 13</p>
-        <h3>We sell it</h3>
-        <p>Launch week. You post and go live. We run the sales page, emails, DMs and sales calls.</p>
+        <p class="step-day" data-t="s4.day">Week 13</p>
+        <h3 data-t="s4.h">We sell it</h3>
+        <p data-t="s4.p">Launch week. You post and go live. We run the sales page, emails, DMs and sales calls.</p>
       </li>
     </ol>
     </div>
@@ -721,33 +844,36 @@ p { margin: 0; }
 
 <section class="band deal" id="deal" aria-labelledby="deal-title">
   <div class="wrap">
-    <h2 id="deal-title" class="h2s">If you make money, we make money.</h2>
+    <h2 id="deal-title" class="h2s" data-t="deal.h2">If you make money, we make money.</h2>
     <!-- Contract: 6.1 (no upfront fees), 7.1 (Continuo pays its tools), Deal Terms (split; creator's share never smaller is the split rule in strategy/positioning.md), 9.1 and 9.3 (ownership of Creator Brand, Creator Content and Product Deliverables), 3.4 and 5.1 (no posting, approvals), 6.7 (monthly report and read access), 3.5 (no guarantee of sales). The Whop store is not claimed: the template defaults it to Continuo. -->
     <ul class="pact">
-      <li data-reveal style="--i: 1"><h3>Nothing upfront</h3><p>No fees and no setup costs. We're paid from our share, nothing else.</p></li>
-      <li data-reveal style="--i: 2"><h3>30 to 50% of net</h3><p>Depending on how much we carry. Your share is never smaller than ours.</p></li>
-      <li data-reveal style="--i: 3"><h3>It's yours</h3><p>Your brand, your content, and the products and sales pages we build for you.</p></li>
-      <li data-reveal style="--i: 4"><h3>Your OK first</h3><p>Nothing goes out without your approval, and we never post on your accounts.</p></li>
-      <li data-reveal style="--i: 5"><h3>Every number</h3><p>A monthly report, and access to the sales data whenever you want it.</p></li>
+      <li data-reveal style="--i: 1"><h3 data-t="p1.h">Nothing upfront</h3><p data-t="p1.p">No fees and no setup costs. We're paid from our share, nothing else.</p></li>
+      <li data-reveal style="--i: 2"><h3 data-t="p2.h">30 to 50% of net</h3><p data-t="p2.p">Depending on how much we carry. Your share is never smaller than ours.</p></li>
+      <li data-reveal style="--i: 3"><h3 data-t="p3.h">It's yours</h3><p data-t="p3.p">Your brand, your content, and the products and sales pages we build for you.</p></li>
+      <li data-reveal style="--i: 4"><h3 data-t="p4.h">Your OK first</h3><p data-t="p4.p">Nothing goes out without your approval, and we never post on your accounts.</p></li>
+      <li data-reveal style="--i: 5"><h3 data-t="p5.h">Every number</h3><p data-t="p5.p">A monthly report, and access to the sales data whenever you want it.</p></li>
     </ul>
-    <p class="pact-note" data-reveal style="--i: 6">Every point is in the contract, and you read all of it before you sign.</p>
+    <p class="pact-note" data-reveal style="--i: 6" data-t="deal.note">Every point is in the contract, and you read all of it before you sign.</p>
   </div>
 </section>
 
 <section class="band who" id="who" aria-labelledby="who-title">
   <div class="wrap">
-    <h2 id="who-title" class="h2s">Who you'd work with.</h2>
+    <h2 id="who-title" class="h2s" data-t="who.h2">Who you'd work with.</h2>
     <div class="who-grid">
       <article class="who-card who-card--lead" data-reveal style="--i: 2">
-        <div class="who-photo"><img src="mustafa-pektas.jpg?v=2" alt="Mustafa Pekta&#351;, founder of Continuo" width="900" height="900" loading="lazy" decoding="async"></div>
-        <p class="who-name"><strong>Mustafa Pekta&#351;</strong><span>Founder of Continuo, based in Dubai</span></p>
-        <p class="who-text">He builds your free plan and runs the sales calls. His background is B2B sales across the GCC and Europe.</p>
-        <!-- Script approval: Schedule 1 (calls use approved scripts) and clause 5.1; approval gate 5 in build/launch-calendar-120.md. -->
+        <div class="who-photo"><img src="mustafa-pektas.jpg?v=2" alt="Mustafa Pekta&#351;, founder of Continuo" data-t-attr="alt:who.m.alt" width="900" height="900" loading="lazy" decoding="async"></div>
+        <blockquote class="who-quote">
+          <p class="who-q1" data-t="who.q1">&ldquo;We build the systems, and close the deals.</p>
+          <p class="who-q2" data-t="who.q2">We research your audience and advise you on your best roadmap. We set your offer and pricing, structure your profile, and build the sales page, booking and automations. For high ticket offers, we take the calls and close them.&rdquo;</p>
+        </blockquote>
+        <p class="who-name"><strong>Mustafa Pekta&#351;</strong><span data-t="who.m.sub">Founder of Continuo, based in Dubai. Works with creators in English, Arabic and Turkish.</span></p>
+        <!-- Script approval: Schedule 1 (calls use approved scripts) and clause 5.1; approval gate 5 in build/launch-calendar-120.md. Founder facts: os/continuo-os.md (B2B sales and partner recruitment across the GCC and Europe; Arabic, 3 Dec 2026). No call or meeting counts (rule 7). -->
       </article>
       <article class="who-card who-card--mon" data-reveal style="--i: 3">
         <div class="who-photo"><img src="iman-gadzhi.jpg" alt="Iman Gadzhi" width="447" height="447" loading="lazy" decoding="async"></div>
-        <p class="who-name"><strong>Built on the Monetise playbook</strong><span>Iman Gadzhi, founder of Monetise</span></p>
-        <p class="who-text">We work with consultants from Iman Gadzhi's Monetise team, and we deliver your program with their playbooks and guidance.</p>
+        <p class="who-name"><strong data-t="who.i.name">Built on the Monetise playbook</strong><span data-t="who.i.sub">Iman Gadzhi, founder of Monetise</span></p>
+        <p class="who-text" data-t="who.i.text">We work with consultants from Iman Gadzhi's Monetise team and use their playbooks to build and sell your product.</p>
         <!-- Sources.
         $100M+: "portfolio of companies has generated well over nine figures in revenue", Iman Gadzhi press release, FinanceWire, 24 Aug 2026, https://www.webdisclosure.com/press-release/iman-gadzhi-acquires-stake-in-45-million-ai-powered-cold-email-platform-listkit-fpPIMf5aYaL
         4.8 from 4,748 reviews: Monetise store page on Whop, read 3 Dec 2026, https://whop.com/monetise/ (replaces $10M: the Whop blog of Oct 2025 says such a product is "capable of making $10M in profit", not that Monetise made it)
@@ -755,9 +881,9 @@ p { margin: 0; }
         Co-owner of Whop since April 2025: Grit Daily, https://gritdaily.com/iman-gadzhi-joins-whop-as-co-owner/ ; CB Insights lists him as a Whop investor, https://www.cbinsights.com/investor/whop
       -->
           <dl class="mini" data-stagger>
-        <div><dt data-count="100" data-prefix="$" data-suffix="M+">$100M+</dt><dd>in revenue across Iman's companies, by his own count</dd></div>
-        <div><dt data-count="4.8" data-decimals="1">4.8</dt><dd>Monetise's rating on Whop, from 4,748 reviews</dd></div>
-        <div><dt data-count="5.1" data-decimals="1" data-prefix="$" data-suffix="B">$5.1B</dt><dd>Whop's valuation. Iman is a co-owner.</dd></div>
+        <div><dt data-count="100" data-prefix="$" data-suffix="M+">$100M+</dt><dd data-t="who.d1">in revenue across Iman's companies, by his own count</dd></div>
+        <div><dt data-count="4.8" data-decimals="1">4.8</dt><dd data-t="who.d2">Monetise's rating on Whop, from 4,748 reviews</dd></div>
+        <div><dt data-count="5.1" data-decimals="1" data-prefix="$" data-suffix="B">$5.1B</dt><dd data-t="who.d3">Whop's valuation. Iman is a co-owner.</dd></div>
       </dl>
       </article>
     </div>
@@ -767,29 +893,29 @@ p { margin: 0; }
 <section class="band faq" id="questions" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div>
-      <h2 id="faq-title" class="h2s">What creators ask before they sign.</h2>
-      <p class="lead" data-reveal style="--i: 1">Something else on your mind? Ask it on the call, or DM us on Instagram.</p>
+      <h2 id="faq-title" class="h2s" data-t="faq.h2">What creators ask before they sign.</h2>
+      <p class="lead" data-reveal style="--i: 1" data-t="faq.lead">Something else on your mind? Ask it on the call, or DM us on Instagram.</p>
     </div>
     <div class="faq-list" id="faq">
       <div class="qa">
-        <h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">I don't teach anything. Is this for me?<span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
-        <div class="qa-a" id="a1" role="region" aria-labelledby="q1"><div><p>Probably. If people ask how you do something, where something is from or what you'd recommend, there's something to sell. Your free plan shows what it is, and if there's nothing there, we'll tell you.</p></div></div>
+        <h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1"><span data-t="faq.q1">I don't teach anything. Is this for me?</span><span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+        <div class="qa-a" id="a1" role="region" aria-labelledby="q1"><div><p data-t="faq.a1">Probably. If people ask how you do something, where something is from or what you'd recommend, there's something to sell. Your free plan shows what it is, and if there's nothing there, we'll tell you.</p></div></div>
       </div>
       <div class="qa">
-        <h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Do I have to sell anything?<span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
-        <div class="qa-a" id="a2" role="region" aria-labelledby="q2"><div><p>No. You post like you always do and go live in launch week. The sales page, emails, DMs and sales calls are ours.</p></div></div>
+        <h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2"><span data-t="faq.q2">Do I have to sell anything?</span><span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+        <div class="qa-a" id="a2" role="region" aria-labelledby="q2"><div><p data-t="faq.a2">No. You post like you always do and go live in launch week. The sales page, emails, DMs and sales calls are ours.</p></div></div>
       </div>
       <div class="qa">
-        <h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">Why would I give you 30 to 50%?<span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
-        <div class="qa-a" id="a3" role="region" aria-labelledby="q3"><div><p>You'd be getting the build, the sales page, the checkout, the launch and every sales call, with nothing upfront. If it doesn't sell, we earn nothing. The split is agreed in writing before we build, and your share is never smaller than ours.</p></div></div>
+        <h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3"><span data-t="faq.q3">Why would I give you 30 to 50%?</span><span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+        <div class="qa-a" id="a3" role="region" aria-labelledby="q3"><div><p data-t="faq.a3">You'd be getting the build, the sales page, the checkout, the launch and every sales call, with nothing upfront. If it doesn't sell, we earn nothing. The split is agreed in writing before we build, and your share is never smaller than ours.</p></div></div>
       </div>
       <div class="qa">
-        <h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">How much of my time does this take?<span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
-        <div class="qa-a" id="a4" role="region" aria-labelledby="q4"><div><p>Recording what only you can, approving each step within 5 working days, and showing up in launch week. We do everything else.</p></div></div>
+        <h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4"><span data-t="faq.q4">How much of my time does this take?</span><span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+        <div class="qa-a" id="a4" role="region" aria-labelledby="q4"><div><p data-t="faq.a4">Recording what only you can, approving each step within 5 working days, and showing up in launch week. We do everything else.</p></div></div>
       </div>
       <div class="qa">
-        <h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">Can my audience pay?<span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
-        <div class="qa-a" id="a5" role="region" aria-labelledby="q5"><div><p>We check where your audience is before we build, and we do a test purchase from your country. Whop takes cards and Apple Pay. In Saudi Arabia, mada cards also carry Visa or Mastercard, which is how they pay online abroad. Pay later (Tamara, Tabby) only opens once a store has processed about $30,000 from 10 or more customers in 90 days, so it comes later.</p></div></div>
+        <h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5"><span data-t="faq.q5">Can my audience pay?</span><span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+        <div class="qa-a" id="a5" role="region" aria-labelledby="q5"><div><p data-t="faq.a5">We check where your audience is before we build, and we do a test purchase from your country. Whop takes cards and Apple Pay. In Saudi Arabia, mada cards also carry Visa or Mastercard, which is how they pay online abroad. Pay later (Tamara, Tabby) only opens once a store has processed about $30,000 from 10 or more customers in 90 days, so it comes later.</p></div></div>
       </div>
     </div>
   </div>
@@ -797,8 +923,8 @@ p { margin: 0; }
 
 <section class="band apply" id="apply" aria-labelledby="apply-title">
   <div class="wrap">
-    <h2 id="apply-title" class="h2s">Get your free plan</h2>
-    <p class="lead" data-reveal style="--i: 1">Seven quick questions, about a minute. Then pick a call time, and we walk you through your plan: what to sell, at what price and when.</p>
+    <h2 id="apply-title" class="h2s" data-t="apply.h2">Get your free plan</h2>
+    <p class="lead" data-reveal style="--i: 1" data-t="apply.lead">Seven quick questions, about a minute. Then pick a call time, and we walk you through your plan: what to sell, at what price and when.</p>
 
     <div class="quiz" id="quiz" data-reveal="scale" style="--i: 2">
       <div class="quiz-top"><span id="q-step">Before we start</span><span id="q-count"></span></div>
@@ -815,7 +941,7 @@ p { margin: 0; }
       </div>
       <noscript><p class="q-small">Turn on JavaScript to answer the questions.</p></noscript>
     </div>
-    <p class="byline" data-reveal style="--i: 3">Rather talk first? <a class="textlink" href="https://ig.me/m/mypektas" target="_blank" rel="noopener">DM us &ldquo;PLAN&rdquo; on Instagram</a></p>
+    <p class="byline" data-reveal style="--i: 3" data-t="apply.by">Rather talk first? <a class="textlink" href="https://ig.me/m/mypektas" target="_blank" rel="noopener">DM us &ldquo;PLAN&rdquo; on Instagram</a></p>
   </div>
 </section>
 
@@ -825,21 +951,218 @@ p { margin: 0; }
   <svg class="pattern" viewBox="0 0 3360 480" preserveAspectRatio="xMinYMin slice" aria-hidden="true" focusable="false"><defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="3360" y2="480"><stop offset="0" stop-color="#B6A8FF"/><stop offset="1" stop-color="#5B3DF5"/></linearGradient></defs><use class="mk" href="#mark" transform="translate(120 120) rotate(0)"/><use class="mk" href="#mark" transform="translate(360 120) rotate(90)"/><use class="mk" href="#mark" transform="translate(600 120) rotate(180)"/><use class="mk" href="#mark" transform="translate(840 120) rotate(270)"/><use class="mk" href="#mark" transform="translate(1080 120) rotate(0)"/><use class="mk" href="#mark" transform="translate(1320 120) rotate(90)"/><use class="mk" href="#mark" transform="translate(1560 120) rotate(180)"/><use class="mk" href="#mark" transform="translate(1800 120) rotate(270)"/><use class="mk" href="#mark" transform="translate(2040 120) rotate(0)"/><use class="mk" href="#mark" transform="translate(2280 120) rotate(90)"/><use class="mk" href="#mark" transform="translate(2520 120) rotate(180)"/><use class="mk" href="#mark" transform="translate(2760 120) rotate(270)"/><use class="mk" href="#mark" transform="translate(3000 120) rotate(0)"/><use class="mk" href="#mark" transform="translate(3240 120) rotate(90)"/><use class="mk" href="#mark" transform="translate(120 360) rotate(180)"/><use class="mk" href="#mark" transform="translate(360 360) rotate(270)"/><use class="mk" href="#mark" transform="translate(600 360) rotate(0)"/><use class="mk" href="#mark" transform="translate(840 360) rotate(90)"/><use class="mk" href="#mark" transform="translate(1080 360) rotate(180)"/><use class="mk" href="#mark" transform="translate(1320 360) rotate(270)"/><use class="mk" href="#mark" transform="translate(1560 360) rotate(0)"/><use class="mk" href="#mark" transform="translate(1800 360) rotate(90)"/><use class="mk" href="#mark" transform="translate(2040 360) rotate(180)"/><use class="mk" href="#mark" transform="translate(2280 360) rotate(270)"/><use class="mk" href="#mark" transform="translate(2520 360) rotate(0)"/><use class="mk" href="#mark" transform="translate(2760 360) rotate(90)"/><use class="mk" href="#mark" transform="translate(3000 360) rotate(180)"/><use class="mk" href="#mark" transform="translate(3240 360) rotate(270)"/></svg>
   <div class="wrap footer-row">
     <div>
-      <a class="brand" href="#top" aria-label="Continuo, back to top">
+      <a class="brand" href="#top" aria-label="Continuo, back to top" data-t-attr="aria-label:brand.aria">
         <svg viewBox="-103.5 -103.5 180.1 207" aria-hidden="true" focusable="false"><use class="mk" href="#mark"/></svg>
         <span class="wordmark">continuo</span>
       </a>
-      <p class="footer-tag">We build what your followers ask for and sell it for you, on a revenue split.</p>
-      <p class="footer-line">Built to continue.</p>
+      <p class="footer-tag" data-t="f.tag">We build what your followers ask for and sell it for you, on a revenue split.</p>
+      <p class="footer-line" data-t="f.line">Built to continue.</p>
     </div>
     <div class="footer-meta">
-      <p>Dubai, United Arab Emirates</p>
+      <p data-t="f.city">Dubai, United Arab Emirates</p>
       <p>&copy; 2026 Continuo</p>
-      <p><a href="privacy.html">Privacy notice</a></p>
+      <p><a href="privacy.html" data-t="f.priv">Privacy notice</a></p>
     </div>
   </div>
 </footer>
 
+<script>
+/* ===== English and Arabic ===== */
+window.CONTINUO_AR = {
+"meta.title": "Continuo | منتجك، نبنيه ونبيعه عنك",
+"meta.desc": "متابعينك أصلاً قالوا لك ايش يبغون. نحوّله لمنتج يدفعون فيه، نبنيه ونبيعه عنك، والنشر يبقى عليك. بدون أي دفعة مقدمة.",
+"skip": "إلى المحتوى",
+"brand.aria": "Continuo، الرجوع للأعلى",
+"nav.aria": "القائمة",
+"nav.how": "كيف نشتغل",
+"nav.deal": "الاتفاق",
+"nav.q": "الأسئلة",
+"nav.cta": "خطتك المجانية",
+"nav.lang": "EN",
+"nav.lang.aria": "Read this page in English",
+"hero.h1": "متابعينك أصلاً قالوا لك ايش يبغون.",
+"hero.lead": "نحوّله لمنتج يدفعون فيه، نبنيه ونبيعه عنك، والنشر يبقى عليك. متابعينك يقدرون يشترون من الأسبوع الثالث. بدون أي دفعة مقدمة.",
+"hero.cta": "خطتك المجانية",
+"hero.how": "كيف نشتغل",
+"hero.note": "خطتك المجانية توضّح ايش نبيع، وبكم، ومتى، قبل أي توقيع.",
+"hero.fig": "عليك النشر واللايف وقت الإطلاق، وعلى Continuo كل شي ثاني.",
+"lane.you": "دورك",
+"lane.y1": "النشر مثل العادة",
+"lane.y2": "لايف وقت الإطلاق",
+"n1": "دراسة الطلب",
+"n2": "العرض والتسعير",
+"n3": "البيع المسبق",
+"n4": "بناء المنتج",
+"n5": "صفحة البيع والدفع",
+"n6": "الإطلاق",
+"n7": "مكالمات البيع والرسائل",
+"how.h2": "متابعينك يقدرون يشترون من الأسبوع الثالث.",
+"how.lead": "نفتح البيع المسبق قبل ما نبني أي شي. متابعينك يصوّتون بفلوسهم، واللي يشترونه هو اللي نبنيه.",
+"how.note": "آخر موعد للإطلاق مكتوب في العقد: اليوم 120. وإذا تأخرنا بسببنا، لك حق الانسحاب. لا مدة إلزامية، ولا نسبة لنا بعد الانسحاب.",
+"s1.day": "الأسبوع 1 و2",
+"s1.h": "نحدد المنتج",
+"s1.p": "ندرس ايش يسأل عنه جمهورك، وايش يحفظ ويشارك، وايش يشتري أصلاً، وبعدها نحدد العرض والسعر. والموافقة النهائية لك.",
+"s2.day": "من الأسبوع 3",
+"s2.h": "متابعينك يقدرون يشترون",
+"s2.p": "نفتح البيع المسبق عبر الستوري، والدفع والرسائل علينا.",
+"s3.day": "الأسبوع 4 إلى 12",
+"s3.h": "نبنيه",
+"s3.p": "اللي ما يقدر يسجّله غيرك، عليك. والباقي نبنيه احنا، وكل خطوة تمرّ عليك للموافقة.",
+"s4.day": "الأسبوع 13",
+"s4.h": "نبيعه",
+"s4.p": "أسبوع الإطلاق. عليك النشر واللايف، وعلينا صفحة البيع والإيميلات والرسائل ومكالمات البيع.",
+"deal.h2": "ما نربح إلا إذا ربحت.",
+"p1.h": "بدون دفعة مقدمة",
+"p1.p": "لا رسوم ولا تكاليف تأسيس. دخلنا من نسبتنا، وبس.",
+"p2.h": "30 إلى 50% من الصافي",
+"p2.p": "حسب حجم الشغل اللي نشيله. ونسبتك ما تكون أبداً أقل من نسبتنا.",
+"p3.h": "كله لك",
+"p3.p": "براندك، ومحتواك، والمنتجات وصفحات البيع اللي نبنيها لك.",
+"p4.h": "موافقتك أولاً",
+"p4.p": "ما يطلع شي بدون موافقتك، وما ننشر أبداً على حساباتك.",
+"p5.h": "كل رقم قدامك",
+"p5.p": "تقرير كل شهر، وبيانات المبيعات مفتوحة لك متى ما احتجتها.",
+"deal.note": "كل نقطة مكتوبة في العقد، والعقد كامل بين يديك قبل التوقيع.",
+"who.h2": "مين معك.",
+"who.m.alt": "Mustafa Pektaş، مؤسس Continuo",
+"who.q1": "«نبني الأنظمة، ونقفل الصفقات.",
+"who.q2": "ندرس جمهورك ونرسم لك أفضل خارطة طريق. نحدد عرضك وتسعيرك، ونرتّب بروفايلك، ونبني صفحة البيع والحجوزات والأتمتة. وللعروض الـ high ticket، نستلم المكالمات ونقفلها.»",
+"who.m.sub": "مؤسس Continuo، ومقرّه دبي. يشتغل مع صنّاع المحتوى بالعربي والإنجليزي والتركي.",
+"who.i.name": "مبني على منهجية Monetise",
+"who.i.sub": "Iman Gadzhi، مؤسس Monetise",
+"who.i.text": "نشتغل مع مستشارين من فريق Iman Gadzhi في Monetise، ونبني منتجك ونبيعه بمنهجيتهم.",
+"who.d1": "إيرادات شركات Iman، حسب أرقامه",
+"who.d2": "تقييم Monetise على Whop، من 4,748 مراجعة",
+"who.d3": "قيمة Whop. Iman من ملّاكها.",
+"faq.h2": "أسئلة صنّاع المحتوى قبل التوقيع.",
+"faq.lead": "عندك سؤال ثاني؟ نجاوبك في المكالمة، أو على Instagram.",
+"faq.q1": "أنا ما أعلّم شي. يناسبني هذا؟",
+"faq.a1": "غالباً إيه. إذا الناس يسألونك عن طريقتك، أو من وين أغراضك، أو يطلبون رأيك، فعندك شي ينباع. خطتك المجانية توضّح ايش هو، وإذا ما فيه شي، نقولك بصراحة.",
+"faq.q2": "لازم أبيع أنا؟",
+"faq.a2": "لا. النشر مثل العادة، ولايف في أسبوع الإطلاق. صفحة البيع والإيميلات والرسائل ومكالمات البيع كلها علينا.",
+"faq.q3": "ليش أعطيكم 30 إلى 50%؟",
+"faq.a3": "مقابلها: البناء، وصفحة البيع، والدفع، والإطلاق، وكل مكالمة بيع، وكله بدون دفعة مقدمة. وإذا ما باع، ما نربح شي. والنسبة نتفق عليها كتابياً قبل ما نبني، ونسبتك ما تكون أبداً أقل من نسبتنا.",
+"faq.q4": "كم ياخذ من وقتي؟",
+"faq.a4": "تسجيل اللي ما يقدر يسجّله غيرك، والموافقة على كل خطوة خلال 5 أيام عمل، وحضورك في أسبوع الإطلاق. والباقي كله علينا.",
+"faq.q5": "جمهوري يقدر يدفع؟",
+"faq.a5": "قبل ما نبني، نتأكد وين جمهورك ونسوي عملية شراء تجريبية من بلدك. Whop يقبل Apple Pay والبطاقات. وفي السعودية، بطاقات mada عليها Visa أو Mastercard بعد، وفيها يدفعون أونلاين لمتاجر برّا. أما الدفع بالتقسيط (Tamara، Tabby) فما يتفعّل إلا بعد ما يحقق المتجر حوالي $30,000 من 10 عملاء أو أكثر خلال 90 يوم، فيجي بعدين.",
+"apply.h2": "خطتك المجانية",
+"apply.lead": "سبعة أسئلة سريعة، تقريباً دقيقة. بعدها نحدد موعد المكالمة، ونمرّ معك على خطتك: ايش نبيع، وبكم، ومتى.",
+"apply.by": "حاب نتكلم أول؟ <a class=\"textlink\" href=\"https://ig.me/m/mypektas\" target=\"_blank\" rel=\"noopener\">راسلنا بكلمة PLAN على Instagram<\/a>",
+"f.tag": "نبني اللي يطلبه متابعينك ونبيعه عنك، مقابل نسبة من الأرباح.",
+"f.line": "مبني ليستمر.",
+"f.city": "دبي، الإمارات العربية المتحدة",
+"f.priv": "سياسة الخصوصية"
+};
+window.CONTINUO_QAR = {
+"Before we start": "قبل ما نبدأ",
+"Last step: your call": "آخر خطوة: مكالمتك",
+"Let's see if we're a fit.": "خلنا نشوف إذا نناسب بعض.",
+"These questions tell us where you're starting from, so the plan we bring to your call is built for your audience, not a template.": "الأسئلة هذي توضّح لنا نقطة بدايتك، عشان الخطة اللي نجيبها للمكالمة تكون مبنية على جمهورك، مو قالب جاهز.",
+"The more honest you are, the better the plan.": "كل ما كانت إجاباتك أصدق، كانت الخطة أقوى.",
+"Start": "يلا نبدأ",
+"Where is your main audience?": "وين جمهورك الأساسي؟",
+"Pick the account you'd sell to.": "اختار الحساب اللي بنبيع لجمهوره.",
+"Other": "غيرها",
+"What's your niche?": "ايش مجالك؟",
+"Pick the closest one.": "اختار الأقرب.",
+"Fitness and health": "اللياقة والصحة",
+"Business and money": "البزنس والفلوس",
+"Personal growth": "تطوير الذات",
+"Relationships": "العلاقات",
+"Beauty and fashion": "الجمال والموضة",
+"Food and cooking": "الأكل والطبخ",
+"Tech and AI": "التقنية والذكاء الاصطناعي",
+"How many followers on that account?": "كم متابع عندك على هذا الحساب؟",
+"A rough range is fine.": "رقم تقريبي يكفي.",
+"Under 10k": "أقل من 10k",
+"10k to 50k": "10k إلى 50k",
+"50k to 100k": "50k إلى 100k",
+"100k to 300k": "100k إلى 300k",
+"Over 300k": "أكثر من 300k",
+"Do people ask you how to do what you do?": "الناس يسألونك عن طريقتك؟",
+"In comments, DMs, replies.": "في التعليقات والرسائل والردود.",
+"All the time": "دايماً",
+"Every week": "كل أسبوع",
+"Sometimes": "أحياناً",
+"A few times a month": "كم مرة في الشهر",
+"Rarely": "نادراً",
+"It doesn't really come up": "ما تنطرح كثير",
+"Where does most of your income come from today?": "من وين يجي أغلب دخلك اليوم؟",
+"Your biggest source right now.": "أكبر مصدر حالياً.",
+"Brand deals": "تعاونات البراندات",
+"Platform payouts": "أرباح المنصات",
+"Coaching or clients": "كوتشينج أو عملاء",
+"My own products": "منتجاتي الخاصة",
+"Not monetised yet": "ما فيه دخل للحين",
+"During a launch week, will you go live and show up?": "أسبوع الإطلاق: لايف وحضور منك، ينفع؟",
+"Launches sell when you're in the room.": "الإطلاق يبيع بوجودك.",
+"Yes": "إيه",
+"I can commit to that": "ألتزم فيها",
+"Probably": "غالباً",
+"Depends on the week": "على حسب الأسبوع",
+"No": "لا",
+"I'd rather not": "أفضّل لا",
+"Last step: your details": "آخر خطوة: بياناتك",
+"So we can look at your account before we talk.": "عشان نشوف حسابك قبل ما نتكلم.",
+"Your name": "اسمك",
+"Email": "الإيميل",
+"Account handle": "اسم الحساب",
+"Your niche": "مجالك",
+"e.g. parenting, travel, music": "مثلاً: تربية، سفر، موسيقى",
+"Back": "رجوع",
+"Press a letter key or tap": "بالأرقام أو باللمس",
+"See if we're a fit": "نشوف إذا نناسب بعض",
+"Fill in every field so we know where to send your plan.": "كل الخانات مطلوبة عشان نعرف وين نرسل خطتك.",
+"This form isn't connected yet. Please try again later.": "النموذج مو متصل حالياً. جرّب بعدين.",
+"We only use these details to prepare your plan and contact you about it.": "نستخدم بياناتك بس عشان نجهّز خطتك ونتواصل معك بخصوصها.",
+"Privacy notice": "سياسة الخصوصية",
+"Shortlisted": "في القائمة المختصرة",
+"Your answers are promising, but the final answer depends on what we find when we go through your account. Not every shortlisted creator gets an offer.": "إجاباتك مبشّرة، بس القرار النهائي يعتمد على اللي نلقاه لما نراجع حسابك. مو كل اللي يوصلون للقائمة المختصرة ياخذون عرض.",
+"Pick a 30 minute call. We'll bring your plan and tell you straight if we're a fit.": "احجز مكالمة 30 دقيقة. بنجيب خطتك ونقولك بصراحة إذا نناسب بعض.",
+"Pick a call time": "احجز وقت المكالمة",
+"Google Meet. Times show in your own time zone.": "المكالمة على Google Meet، والمواعيد تظهر بتوقيتك.",
+"__q_of": "سؤال {n} من {t}",
+"__good_news": "أخبار حلوة يا {name}. وصلت للقائمة المختصرة.",
+"__not_sent": "إجاباتك ما وصلتنا. <a href=\"https://ig.me/m/mypektas\" target=\"_blank\" rel=\"noopener\">راسلنا بكلمة PLAN على Instagram<\/a> عشان نجهّز خطتك."
+};
+(() => {
+  const AR = window.CONTINUO_AR;
+  const els = Array.from(document.querySelectorAll("[data-t]"));
+  const EN = new Map(els.map((el) => [el, el.innerHTML]));
+  const attrs = Array.from(document.querySelectorAll("[data-t-attr]")).map((el) => ({
+    el, pairs: el.dataset.tAttr.split(";").map((p) => { const [a, k] = p.split(":"); return { a, k, en: el.getAttribute(a) }; })
+  }));
+  const meta = document.querySelector('meta[name="description"]');
+  const enTitle = document.title, enDesc = meta ? meta.content : "";
+  const apply = (lang) => {
+    const ar = lang === "ar";
+    const root = document.documentElement;
+    root.lang = ar ? "ar" : "en";
+    root.dir = ar ? "rtl" : "ltr";
+    els.forEach((el) => {
+      const html = ar ? AR[el.dataset.t] : EN.get(el);
+      if (html != null && el.innerHTML !== html) el.innerHTML = html;
+    });
+    attrs.forEach(({ el, pairs }) => pairs.forEach(({ a, k, en }) => el.setAttribute(a, ar ? (AR[k] || en) : en)));
+    document.title = ar ? AR["meta.title"] : enTitle;
+    if (meta) meta.content = ar ? AR["meta.desc"] : enDesc;
+    const btn = document.getElementById("lang-toggle");
+    if (btn) btn.setAttribute("lang", ar ? "en" : "ar");
+    window.__lang = lang;
+  };
+  window.__applyLang = apply;
+  apply(window.__lang === "ar" ? "ar" : "en");
+  document.documentElement.classList.remove("lang-wait");
+  const toggle = document.getElementById("lang-toggle");
+  if (toggle) toggle.addEventListener("click", () => {
+    const next = window.__lang === "ar" ? "en" : "ar";
+    try { localStorage.setItem("continuo-lang", next); } catch (e) {}
+    apply(next);
+    if (window.__continuoRelang) window.__continuoRelang();
+  });
+})();
+</script>
 <script>
 /* ===== Settings ===== */
 // 1. Your Google Apps Script web app URL (see apps-script.gs).
@@ -1179,6 +1502,8 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
   const stepLabel = document.getElementById("q-step");
   const countLabel = document.getElementById("q-count");
   const barFill = document.getElementById("q-bar");
+  const T = (s) => (window.__lang === "ar" && window.CONTINUO_QAR[s]) || s;
+  const isAR = () => window.__lang === "ar";
   const arrow = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const steps7 = [
@@ -1209,9 +1534,9 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
 
   const setProgress = () => {
     const total = steps7.length;
-    if (index < 0) { stepLabel.textContent = "Before we start"; countLabel.textContent = ""; barFill.style.width = "0%"; return; }
-    if (index >= total) { stepLabel.textContent = "Last step: your call"; countLabel.textContent = ""; barFill.style.width = "88%"; return; }
-    stepLabel.textContent = "Question " + (index + 1) + " of " + total;
+    if (index < 0) { stepLabel.textContent = T("Before we start"); countLabel.textContent = ""; barFill.style.width = "0%"; return; }
+    if (index >= total) { stepLabel.textContent = T("Last step: your call"); countLabel.textContent = ""; barFill.style.width = "88%"; return; }
+    stepLabel.textContent = isAR() ? window.CONTINUO_QAR.__q_of.replace("{n}", index + 1).replace("{t}", total) : "Question " + (index + 1) + " of " + total;
     countLabel.textContent = Math.round((index / total) * 100) + "%";
     barFill.style.width = ((index / total) * 100) + "%";
   };
@@ -1236,26 +1561,26 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
     const chosen = answers[s.id];
     const opts = s.options.map((o, k) =>
       '<button type="button" class="opt" data-value="' + esc(o[0]) + '" aria-pressed="' + (chosen === o[0]) + '" style="--k:' + k + '">' +
-      "<kbd>" + letters[k] + "</kbd><span>" + esc(o[0]) + (o[1] ? "<small>" + esc(o[1]) + "</small>" : "") + "</span></button>"
+      "<kbd>" + (isAR() ? k + 1 : letters[k]) + "</kbd><span>" + esc(T(o[0])) + (o[1] ? "<small>" + esc(T(o[1])) + "</small>" : "") + "</span></button>"
     ).join("");
-    return '<div class="screen"><h3 class="q-title" tabindex="-1">' + esc(s.title) + '</h3><p class="q-sub">' + esc(s.sub) + "</p>" +
+    return '<div class="screen"><h3 class="q-title" tabindex="-1">' + esc(T(s.title)) + '</h3><p class="q-sub">' + esc(T(s.sub)) + "</p>" +
       '<div class="opts' + (s.wide ? " opts--wide" : "") + '">' + opts + "</div>" +
-      '<div class="q-nav"><button type="button" class="q-back" data-back>Back</button><span class="q-hint">Press a letter key or tap</span></div></div>';
+      '<div class="q-nav"><button type="button" class="q-back" data-back>' + T("Back") + '</button><span class="q-hint">' + T("Press a letter key or tap") + "</span></div></div>";
   };
 
   const detailsScreen = (s) => {
     const v = (k) => esc(answers[k] || "");
     const other = answers.niche === "Other";
-    return '<div class="screen"><h3 class="q-title" tabindex="-1">' + esc(s.title) + '</h3><p class="q-sub">' + esc(s.sub) + "</p>" +
+    return '<div class="screen"><h3 class="q-title" tabindex="-1">' + esc(T(s.title)) + '</h3><p class="q-sub">' + esc(T(s.sub)) + "</p>" +
       '<form class="fields" id="q-form" novalidate>' +
-      '<div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required value="' + v("name") + '"></div>' +
-      '<div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required value="' + v("email") + '"></div>' +
-      '<div class="field' + (other ? "" : " field--wide") + '"><label for="q-handle">Account handle</label><input id="q-handle" name="handle" placeholder="@yourhandle" autocapitalize="off" spellcheck="false" required value="' + v("handle") + '"></div>' +
-      (other ? '<div class="field"><label for="q-niche">Your niche</label><input id="q-niche" name="nicheOther" placeholder="e.g. parenting, travel, music" required value="' + v("nicheOther") + '"></div>' : "") +
+      '<div class="field"><label for="q-name">' + T("Your name") + '</label><input id="q-name" name="name" autocomplete="name" dir="auto" required value="' + v("name") + '"></div>' +
+      '<div class="field"><label for="q-email">' + T("Email") + '</label><input id="q-email" name="email" type="email" autocomplete="email" required value="' + v("email") + '"></div>' +
+      '<div class="field' + (other ? "" : " field--wide") + '"><label for="q-handle">' + T("Account handle") + '</label><input id="q-handle" name="handle" placeholder="@yourhandle" autocapitalize="off" spellcheck="false" required value="' + v("handle") + '"></div>' +
+      (other ? '<div class="field"><label for="q-niche">' + T("Your niche") + '</label><input id="q-niche" name="nicheOther" placeholder="' + T("e.g. parenting, travel, music") + '" required value="' + v("nicheOther") + '"></div>' : "") +
       '<div class="trap" aria-hidden="true"><label for="q-company">Company</label><input id="q-company" name="company" tabindex="-1" autocomplete="off"></div>' +
       '</form><p class="q-error" id="q-error" role="alert"></p>' +
-      '<p class="q-small q-privacy">We only use these details to prepare your plan and contact you about it. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>' +
-      '<div class="q-nav"><button type="button" class="q-back" data-back>Back</button><button type="button" class="btn" data-submit>See if we\'re a fit' + arrow + "</button></div></div>";
+      '<p class="q-small q-privacy">' + T("We only use these details to prepare your plan and contact you about it.") + ' <a href="privacy.html" target="_blank" rel="noopener">' + T("Privacy notice") + '</a></p>' +
+      '<div class="q-nav"><button type="button" class="q-back" data-back>' + T("Back") + '</button><button type="button" class="btn" data-submit>' + T("See if we're a fit") + arrow + "</button></div></div>";
   };
 
   const score = () => {
@@ -1273,12 +1598,12 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
     const d = (document.getElementById("mark") || {}).getAttribute ? document.getElementById("mark").getAttribute("d") : "";
     const mark = '<svg class="result-c" viewBox="-103.5 -103.5 180.1 207" aria-hidden="true"><path class="mk" pathLength="1" d="' + d + '"/></svg>';
     return '<div class="screen result">' + mark +
-      '<span class="tier">Shortlisted</span>' +
-      '<h3 class="q-title" tabindex="-1">Good news, ' + name + '. You made the shortlist.</h3>' +
-      '<p>Your answers are promising, but the final answer depends on what we find when we go through your account. Not every shortlisted creator gets an offer.</p>' +
-      '<p>Pick a 30 minute call. We\'ll bring your plan and tell you straight if we\'re a fit.</p>' +
-      '<a class="btn btn--book" href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">Pick a call time' + arrow + "</a>" +
-      '<p class="q-small" id="q-sent">Google Meet. Times show in your own time zone.</p></div>';
+      '<span class="tier">' + T("Shortlisted") + '</span>' +
+      '<h3 class="q-title" tabindex="-1">' + (isAR() ? window.CONTINUO_QAR.__good_news.replace("{name}", name) : 'Good news, ' + name + '. You made the shortlist.') + '</h3>' +
+      '<p>' + T("Your answers are promising, but the final answer depends on what we find when we go through your account. Not every shortlisted creator gets an offer.") + '</p>' +
+      '<p>' + T("Pick a 30 minute call. We'll bring your plan and tell you straight if we're a fit.") + '</p>' +
+      '<a class="btn btn--book" href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">' + T("Pick a call time") + arrow + "</a>" +
+      '<p class="q-small" id="q-sent">' + T("Google Meet. Times show in your own time zone.") + '</p></div>';
   };
 
   // Sends the answers in the background, with two retries, so nobody waits on the last screen.
@@ -1286,7 +1611,7 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
     fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body: data }).catch(() => {
       if (tries > 0) { setTimeout(() => send(data, tries - 1), 2500); return; }
       const note = document.getElementById("q-sent");
-      if (note) note.innerHTML = 'Your answers didn\'t reach us. Please <a href="https://ig.me/m/mypektas" target="_blank" rel="noopener">DM us &ldquo;PLAN&rdquo; on Instagram</a> so we can still prepare your plan.';
+      if (note) note.innerHTML = isAR() ? window.CONTINUO_QAR.__not_sent : 'Your answers didn\'t reach us. Please <a href="https://ig.me/m/mypektas" target="_blank" rel="noopener">DM us &ldquo;PLAN&rdquo; on Instagram</a> so we can still prepare your plan.';
     });
   };
 
@@ -1329,8 +1654,8 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
       el.setAttribute("aria-invalid", ok ? "false" : "true");
       if (!ok && !firstBad) firstBad = el;
     });
-    if (firstBad) { err.textContent = "Fill in every field so we know where to send your plan."; firstBad.focus(); return; }
-    if (!FORM_ENDPOINT.startsWith("https://script.google.com/")) { err.textContent = "This form isn't connected yet. Please try again later."; return; }
+    if (firstBad) { err.textContent = T("Fill in every field so we know where to send your plan."); firstBad.focus(); return; }
+    if (!FORM_ENDPOINT.startsWith("https://script.google.com/")) { err.textContent = T("This form isn't connected yet. Please try again later."); return; }
     const { s, tier } = score();
     const data = new URLSearchParams({
       tier: tier, score: String(s), name: answers.name, email: answers.email, handle: answers.handle, niche: answers.niche === "Other" ? "Other: " + (answers.nicheOther || "") : (answers.niche || ""),
@@ -1363,7 +1688,7 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
       });
     });
     const backBtn = stage.querySelector("[data-back]");
-    if (backBtn) backBtn.addEventListener("click", () => { if (!busy) (index <= 0 ? (index = -1, swap(introHTML, true)) : go(index - 1, true)); });
+    if (backBtn) backBtn.addEventListener("click", () => { if (!busy) (index <= 0 ? (index = -1, swap(introScreen(), true)) : go(index - 1, true)); });
     const sub = stage.querySelector("[data-submit]");
     if (sub) {
       sub.addEventListener("click", submit);
@@ -1371,15 +1696,33 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
     }
   };
 
-  const introHTML = stage.innerHTML;
+  const introScreen = () => '<div class="screen q-intro"><h3 class="q-title" tabindex="-1">' + T("Let's see if we're a fit.") + '</h3>' +
+    '<p>' + T("These questions tell us where you're starting from, so the plan we bring to your call is built for your audience, not a template.") + '</p>' +
+    '<p>' + T("The more honest you are, the better the plan.") + '</p>' +
+    '<div class="q-nav"><span></span><button class="btn" type="button" data-start>' + T("Start") + arrow + '</button></div></div>';
+  stage.innerHTML = introScreen();
   wire();
   setProgress();
+
+  /* Language switch: headings split again, the qualifier redraws where the visitor is, typed details kept */
+  window.__continuoRelang = () => {
+    if (h1 && motionOK) splitHeading(h1, "split");
+    if (motionOK) h2s.forEach((h) => splitHeading(h, "split2"));
+    const form = document.getElementById("q-form");
+    if (form) Array.from(form.elements).forEach((el) => { if (el.name && el.name !== "company") answers[el.name] = el.value.trim(); });
+    if (!busy) {
+      stage.innerHTML = index < 0 ? introScreen() : index >= steps7.length ? resultScreen() : (steps7[index].id === "details" ? detailsScreen(steps7[index]) : choiceScreen(steps7[index]));
+      setProgress();
+      wire();
+    }
+    window.dispatchEvent(new Event("resize"));
+  };
 
   document.addEventListener("keydown", (e) => {
     if (index < 0 || index >= steps7.length || busy) return;
     if (e.target.closest && e.target.closest("input, textarea")) return;
     const k = e.key.toUpperCase();
-    const pos = "ABCDEFGH".indexOf(k);
+    const pos = /^[1-8]$/.test(k) ? Number(k) - 1 : "ABCDEFGH".indexOf(k);
     if (pos < 0) return;
     const r = quiz.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) return;
