@@ -1169,6 +1169,8 @@ window.CONTINUO_QAR = {
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbx-LMPmhYS0KX6WqTUmMrvWBFPssUsAkVLFe0dk322zpvSX37vSJrZthwr7mHbf40Ey/exec";
 // 2. Your Google Calendar booking page. Priority and Good leads pick a call time straight after the questions.
 const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ20cEOhr1XQAVwi_la-ba91DuW1Co_edyngqcU5fYPEqhekZm2JuK1WI91R5XHuN4iJUKLI4Ybw";
+// 3. The Arabic booking page, for visitors reading the site in Arabic. Until 09 Systems creates it, the English one (os/arabic-system.md, D).
+const BOOKING_URL_AR = BOOKING_URL;
 
 (() => {
   const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1602,7 +1604,7 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
       '<h3 class="q-title" tabindex="-1">' + (isAR() ? window.CONTINUO_QAR.__good_news.replace("{name}", name) : 'Good news, ' + name + '. You made the shortlist.') + '</h3>' +
       '<p>' + T("Your answers are promising, but the final answer depends on what we find when we go through your account. Not every shortlisted creator gets an offer.") + '</p>' +
       '<p>' + T("Pick a 30 minute call. We'll bring your plan and tell you straight if we're a fit.") + '</p>' +
-      '<a class="btn btn--book" href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">' + T("Pick a call time") + arrow + "</a>" +
+      '<a class="btn btn--book" href="' + esc(isAR() ? BOOKING_URL_AR : BOOKING_URL) + '" target="_blank" rel="noopener">' + T("Pick a call time") + arrow + "</a>" +
       '<p class="q-small" id="q-sent">' + T("Google Meet. Times show in your own time zone.") + '</p></div>';
   };
 
@@ -1660,7 +1662,7 @@ const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules
     const data = new URLSearchParams({
       tier: tier, score: String(s), name: answers.name, email: answers.email, handle: answers.handle, niche: answers.niche === "Other" ? "Other: " + (answers.nicheOther || "") : (answers.niche || ""),
       platform: answers.platform || "", followers: answers.followers || "", asks: answers.asks || "", income: answers.income || "", live: answers.live || "",
-      source: source, company: form.elements.company.value
+      source: source, lang: isAR() ? "ar" : "en", company: form.elements.company.value
     });
     send(data, 2);
     index = steps7.length;
