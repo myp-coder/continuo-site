@@ -25,7 +25,8 @@
 <link rel="alternate" hreflang="x-default" href="https://www.continuopartners.com/">
 <script>
   document.documentElement.classList.add("js");
-  /* Language: ?lang=ar or ?lang=en, then the visitor's last choice, then an Arabic phone or browser. */
+  /* Language: English unless the visitor chose Arabic, by the AR button (remembered) or an ?lang=ar link.
+     Arabic is a preference, never a guess from the phone, the country or the name (os/arabic-system.md). */
   (function () {
     var d = document.documentElement, lang = "en";
     try {
@@ -33,7 +34,6 @@
       var saved = localStorage.getItem("continuo-lang");
       if (q === "ar" || q === "en") { lang = q; localStorage.setItem("continuo-lang", q); }
       else if (saved === "ar" || saved === "en") { lang = saved; }
-      else if (/^ar\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "")) { lang = "ar"; }
     } catch (e) {}
     window.__lang = lang;
     if (lang === "ar") {
