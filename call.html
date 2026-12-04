@@ -7,7 +7,8 @@
 <!-- Short link for creators who replied in DMs or email: www.continuopartners.com/call
      Sends them straight to the booking page, so they skip the 7 question form.
      Bookings land in the Leads sheet through the calendar sync, with Source set to booking.
-     If the booking page link changes, change it in the three places below and in BOOKING_URL in the script. -->
+     Arabic: /call?lang=ar, or a visitor who chose Arabic on the site, goes to the Arabic booking page (5 Dec 2026).
+     If a booking page link changes, change it below and in BOOKING_URL or BOOKING_URL_AR in the script and the site. -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.continuopartners.com/">
 <meta property="og:title" content="Continuo | Pick a time for your free plan call">
@@ -17,11 +18,12 @@
 <meta name="theme-color" content="#09061A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>location.replace("https://calendar.google.com/calendar/appointments/schedules/AcZssZ20cEOhr1XQAVwi_la-ba91DuW1Co_edyngqcU5fYPEqhekZm2JuK1WI91R5XHuN4iJUKLI4Ybw");</script>
+<script>(function () { var u = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ20cEOhr1XQAVwi_la-ba91DuW1Co_edyngqcU5fYPEqhekZm2JuK1WI91R5XHuN4iJUKLI4Ybw"; try { var q = new URLSearchParams(location.search).get("lang"); var s = localStorage.getItem("continuo-lang"); if (q === "ar" || (q !== "en" && s === "ar")) u = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1MVJIyzNkvbzFqY5fC36W4_00euHGL1rZQwPdD6Ua5oHyz5yAI8jvks282iuLYIjXtgOkCDIlf"; } catch (e) {} location.replace(u); })();</script>
 <meta http-equiv="refresh" content="0; url=https://calendar.google.com/calendar/appointments/schedules/AcZssZ20cEOhr1XQAVwi_la-ba91DuW1Co_edyngqcU5fYPEqhekZm2JuK1WI91R5XHuN4iJUKLI4Ybw">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#09061A;color:#EEF0F7;font:16px/1.6 "Segoe UI",system-ui,sans-serif}a{color:#B6A8FF}</style>
 </head>
 <body>
 <p><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ20cEOhr1XQAVwi_la-ba91DuW1Co_edyngqcU5fYPEqhekZm2JuK1WI91R5XHuN4iJUKLI4Ybw">Pick a time for your call</a></p>
+<p lang="ar" dir="rtl"><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1MVJIyzNkvbzFqY5fC36W4_00euHGL1rZQwPdD6Ua5oHyz5yAI8jvks282iuLYIjXtgOkCDIlf">اختر موعد مكالمتك</a></p>
 </body>
 </html>
