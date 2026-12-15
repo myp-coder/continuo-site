@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Continuo | Your product, built and sold for you</title>
-<meta name="description" content="Your followers already told you what they want. We turn it into a product they'll pay for, build it and sell it for you while you keep posting. Nothing upfront.">
+<meta name="description" content="Your followers already told you what they want. We turn it into a product they'll pay for, build it and sell it for you while you keep posting. A guide can be on sale in 1 to 2 weeks. Nothing upfront.">
 <meta property="og:title" content="Your followers already told you what they want.">
 <meta property="og:description" content="We turn it into a product they'll pay for, and sell it for you. Nothing upfront.">
 <meta property="og:type" content="website">
@@ -226,6 +226,7 @@ p { margin: 0; }
 .step::before { content: ""; position: absolute; left: -56px; top: 4px; width: 23px; height: 23px; border-radius: 50%; background: var(--void); border: 2px solid var(--line-2); box-shadow: 0 0 0 6px var(--void); transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out); }
 .step.on::before { background: var(--fog); border-color: var(--fog); transform: scale(1.08); }
 .step:last-child.on::before { background: var(--circuit); border-color: var(--circuit); }
+.step--pay h3 { color: var(--glow); }
 .step-day { font-weight: 600; font-size: 15px; color: var(--glow); font-variant-numeric: tabular-nums; transition: color 0.4s ease; }
 .step h3 { margin-top: 6px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; color: var(--muted); transition: color 0.5s var(--ease-out); }
 .step.on h3 { color: #FFFFFF; }
@@ -774,7 +775,7 @@ html[lang="ar"] .lang { letter-spacing: 0.06em; }
   <div class="wrap">
     <div class="hero-copy">
       <h1 id="hero-title" data-t="hero.h1">Your followers already told you what they want.</h1>
-      <p class="lead rise" style="--d: 0.65s" data-t="hero.lead">We turn it into a product they'll pay for, build it and sell it for you while you keep posting. Followers can buy from week 3. Nothing upfront.</p>
+      <p class="lead rise" style="--d: 0.65s" data-t="hero.lead">We turn it into a product they'll pay for, build it and sell it for you while you keep posting. A guide or ebook can be on sale in 1 to 2 weeks, and you pay nothing upfront.</p>
       <div class="actions rise" style="--d: 0.8s">
         <a class="btn btn--mag" href="#apply"><span data-t="hero.cta">Get our free plan</span>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -797,7 +798,7 @@ html[lang="ar"] .lang { letter-spacing: 0.06em; }
         <ol class="nodes" id="nodes">
           <li data-t="n1">Demand research</li>
           <li data-t="n2">Offer and pricing</li>
-          <li data-t="n3">Presale</li>
+          <li data-t="n3">Waitlist and presale</li>
           <li data-t="n4">Product build</li>
           <li data-t="n5">Sales page and checkout</li>
           <li data-t="n6">Launch</li>
@@ -811,31 +812,31 @@ html[lang="ar"] .lang { letter-spacing: 0.06em; }
 <section class="band days" id="how" aria-labelledby="days-title">
   <div class="wrap days-grid">
     <div class="days-side">
-      <h2 id="days-title" class="h2s" data-t="how.h2">Followers can buy from week 3.</h2>
-      <p class="lead" data-reveal style="--i: 1" data-t="how.lead">We open a presale before anything is built, so what your followers pay for is what we build.</p>
-      <p class="days-note" data-reveal style="--i: 2" data-t="how.note">The contract sets day 120 as the latest launch date. If it isn't live by then because of us, you can walk away. There's no minimum term, and we take no share after that.</p>
+      <h2 id="days-title" class="h2s" data-t="how.h2">On sale in weeks.</h2>
+      <p class="lead" data-reveal style="--i: 1" data-t="how.lead">How fast depends on what you want to sell. A guide or ebook can be on sale in 1 to 2 weeks. A course or program takes longer to build. So we open a waitlist first, then a presale, and your followers pay while we build it.</p>
+      <p class="days-note" data-reveal style="--i: 2" data-t="how.note">Day 120 is the contract's latest launch date, there for the biggest builds. If yours isn't live by then because of us, you can walk away. There's no minimum term, and we take no share after that.</p>
     </div>
     <div class="days-track">
     <ol class="steps" id="steps">
       <li class="step" data-day="1">
-        <p class="step-day" data-t="s1.day">Week 1 to 2</p>
+        <p class="step-day" data-t="s1.day">Week 1</p>
         <h3 data-t="s1.h">We find the product</h3>
         <p data-t="s1.p">We research what your audience asks for, saves, shares and already buys, then set the offer and the price for you to approve.</p>
       </li>
-      <li class="step" data-day="3">
-        <p class="step-day" data-t="s2.day">From week 3</p>
-        <h3 data-t="s2.h">Followers can buy</h3>
-        <p data-t="s2.p">A presale opens on your stories. We handle the checkout and the DMs.</p>
+      <li class="step" data-day="2">
+        <p class="step-day" data-t="s2.day">Week 1 to 2</p>
+        <h3 data-t="s2.h">Your waitlist opens</h3>
+        <p data-t="s2.p">Followers join from your stories, so we know who's ready to buy before we build anything.</p>
       </li>
-      <li class="step" data-day="4">
-        <p class="step-day" data-t="s3.day">Week 4 to 12</p>
-        <h3 data-t="s3.h">We build it</h3>
-        <p data-t="s3.p">You record what only you can. We build the rest, and you approve each step.</p>
+      <li class="step step--pay" data-day="3">
+        <p class="step-day" data-t="s3.day">Week 2 to 3</p>
+        <h3 data-t="s3.h">Your first payments</h3>
+        <p data-t="s3.p">A guide or ebook goes on sale. For a course or program, the presale opens and followers pay before it's finished. Those payments can fund the rest of the build.</p>
       </li>
-      <li class="step" data-day="13">
-        <p class="step-day" data-t="s4.day">Week 13</p>
-        <h3 data-t="s4.h">We sell it</h3>
-        <p data-t="s4.p">In launch week you post and go live, and we run the sales page, emails, DMs and sales calls.</p>
+      <li class="step" data-day="17">
+        <p class="step-day" data-t="s4.day">Up to day 120</p>
+        <h3 data-t="s4.h">We build it and sell it</h3>
+        <p data-t="s4.p">Bigger products get built with the presale behind them. You record what only you can and approve each step. In launch week you post and go live, and we run the sales page, emails, DMs and sales calls.</p>
       </li>
     </ol>
     </div>
@@ -900,6 +901,10 @@ html[lang="ar"] .lang { letter-spacing: 0.06em; }
       <div class="qa">
         <h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1"><span data-t="faq.q1">I don't teach anything. Is this for me?</span><span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
         <div class="qa-a" id="a1" role="region" aria-labelledby="q1"><div><p data-t="faq.a1">Probably. If people ask how you do something, where something is from or what you'd recommend, there's something to sell. Our free plan shows what it is, and if there's nothing there, we'll tell you.</p></div></div>
+      </div>
+      <div class="qa">
+        <h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6"><span data-t="faq.q6">How fast can I start selling?</span><span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+        <div class="qa-a" id="a6" role="region" aria-labelledby="q6"><div><p data-t="faq.a6">It depends on the product. A guide or ebook can be on sale in 1 to 2 weeks. A course takes longer, so we open a waitlist and a presale first. Your share of the presale comes in while we build. Day 120 is only the contract's latest date, for the biggest launches.</p></div></div>
       </div>
       <div class="qa">
         <h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2"><span data-t="faq.q2">Do I have to sell anything?</span><span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
@@ -981,7 +986,7 @@ window.CONTINUO_AR = {
 "nav.lang": "EN",
 "nav.lang.aria": "Read this page in English",
 "hero.h1": "متابعينك أصلاً قالوا لك ايش يبغون.",
-"hero.lead": "نحوّله لمنتج يدفعون فيه، نبنيه ونبيعه عنك، والنشر يبقى عليك. متابعينك يقدرون يشترون من الأسبوع الثالث. بدون أي دفعة مقدمة.",
+"hero.lead": "نحوّله لمنتج يدفعون فيه، نبنيه ونبيعه عنك، والنشر يبقى عليك. الدليل أو الكتاب الإلكتروني ممكن ينزل للبيع خلال أسبوع إلى أسبوعين، وبدون أي دفعة مقدمة.",
 "hero.cta": "خطتنا المجانية",
 "hero.how": "كيف نشتغل",
 "hero.note": "خطتنا المجانية توضّح ايش نبيع، وبكم، ومتى، قبل أي توقيع.",
@@ -991,26 +996,26 @@ window.CONTINUO_AR = {
 "lane.y2": "لايف وقت الإطلاق",
 "n1": "دراسة الطلب",
 "n2": "العرض والتسعير",
-"n3": "البيع المسبق",
+"n3": "قائمة الانتظار والبيع المسبق",
 "n4": "بناء المنتج",
 "n5": "صفحة البيع والدفع",
 "n6": "الإطلاق",
 "n7": "مكالمات البيع والرسائل",
-"how.h2": "متابعينك يقدرون يشترون من الأسبوع الثالث.",
-"how.lead": "نفتح البيع المسبق قبل ما نبني أي شي، واللي يشتريه متابعينك هو اللي نبنيه.",
-"how.note": "آخر موعد للإطلاق في العقد هو اليوم 120. وإذا ما صار لايف لين ذاك اليوم بسببنا، تقدر تنسحب. ما فيه مدة تلزمك، وما لنا أي نسبة بعدها.",
-"s1.day": "الأسبوع 1 و2",
+"how.h2": "ينزل للبيع خلال أسابيع.",
+"how.lead": "السرعة تعتمد على ايش تبغى تبيع. الدليل أو الكتاب الإلكتروني ممكن ينزل للبيع خلال أسبوع إلى أسبوعين. الكورس أو البرنامج ياخذ وقت أطول في البناء، فنفتح قائمة انتظار أول، بعدها بيع مسبق، ومتابعينك يدفعون واحنا نبني.",
+"how.note": "اليوم 120 هو آخر موعد للإطلاق في العقد، وهو للمنتجات الأكبر. وإذا ما صار لايف لين ذاك اليوم بسببنا، تقدر تنسحب. ما فيه مدة تلزمك، وما لنا أي نسبة بعدها.",
+"s1.day": "الأسبوع 1",
 "s1.h": "نحدد المنتج",
 "s1.p": "ندرس ايش يسأل عنه جمهورك، وايش يحفظ ويشارك، وايش يشتري أصلاً، وبعدها نحدد العرض والسعر ونعرضها عليك للموافقة.",
-"s2.day": "من الأسبوع 3",
-"s2.h": "متابعينك يقدرون يشترون",
-"s2.p": "نفتح البيع المسبق عبر الستوري، والدفع والرسائل علينا.",
-"s3.day": "الأسبوع 4 إلى 12",
-"s3.h": "نبنيه",
-"s3.p": "اللي ما يقدر يسجّله غيرك، عليك. والباقي نبنيه احنا، وكل خطوة تمرّ عليك للموافقة.",
-"s4.day": "الأسبوع 13",
-"s4.h": "نبيعه",
-"s4.p": "في أسبوع الإطلاق عليك النشر واللايف، وعلينا صفحة البيع والإيميلات والرسائل ومكالمات البيع.",
+"s2.day": "الأسبوع 1 إلى 2",
+"s2.h": "تنفتح قائمة الانتظار",
+"s2.p": "متابعينك ينضمون من الستوري، فنعرف مين جاهز يشتري قبل ما نبني أي شي.",
+"s3.day": "الأسبوع 2 إلى 3",
+"s3.h": "أول المدفوعات",
+"s3.p": "الدليل أو الكتاب الإلكتروني ينزل للبيع. وللكورس أو البرنامج نفتح البيع المسبق، ومتابعينك يدفعون قبل ما يخلص. وهالمدفوعات تقدر تموّل باقي البناء.",
+"s4.day": "لين اليوم 120",
+"s4.h": "نبنيه ونبيعه",
+"s4.p": "المنتجات الأكبر نبنيها والبيع المسبق وراها. اللي ما يقدر يسجّله غيرك عليك، وكل خطوة تمرّ عليك للموافقة. وفي أسبوع الإطلاق عليك النشر واللايف، وعلينا صفحة البيع والإيميلات والرسائل ومكالمات البيع.",
 "deal.h2": "ما نربح إلا إذا ربحت.",
 "p1.h": "بدون دفعة مقدمة",
 "p1.p": "لا رسوم ولا تكاليف تأسيس. دخلنا يجي من نسبتنا بس.",
@@ -1046,6 +1051,8 @@ window.CONTINUO_AR = {
 "faq.a4": "تسجيل اللي ما يقدر يسجّله غيرك، والموافقة على كل خطوة خلال 5 أيام عمل، وحضورك في أسبوع الإطلاق. والباقي كله علينا.",
 "faq.q5": "جمهوري يقدر يدفع؟",
 "faq.a5": "قبل ما نبني، نتأكد وين جمهورك ونسوي عملية شراء تجريبية من بلدك. Whop يقبل Apple Pay والبطاقات. وفي السعودية، بطاقات mada عليها Visa أو Mastercard بعد، وفيها يدفعون أونلاين لمتاجر برّا. أما الدفع بالتقسيط (Tamara، Tabby) فما يتفعّل إلا بعد ما يحقق المتجر حوالي $30,000 من 10 عملاء أو أكثر خلال 90 يوم، فيجي بعدين.",
+"faq.q6": "متى أقدر أبدأ أبيع؟",
+"faq.a6": "يعتمد على المنتج. الدليل أو الكتاب الإلكتروني ممكن ينزل للبيع خلال أسبوع إلى أسبوعين. الكورس ياخذ وقت أطول، فنفتح قائمة انتظار وبيع مسبق أول، وتوصلك حصتك من البيع المسبق واحنا نبني. اليوم 120 هو بس آخر موعد في العقد، للإطلاقات الأكبر.",
 "apply.h2": "خطتنا المجانية",
 "apply.lead": "سبعة أسئلة سريعة تاخذ تقريباً دقيقة. بعدها تختار موعد المكالمة، ونمرّ معك على خطتك: ايش نبيع، وبكم، ومتى.",
 "apply.by": "حاب نتكلم أول؟ <a class=\"textlink\" href=\"https://ig.me/m/mypektas\" target=\"_blank\" rel=\"noopener\">راسلنا بكلمة PLAN على Instagram<\/a>",
